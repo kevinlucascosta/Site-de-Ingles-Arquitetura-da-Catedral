@@ -1,0 +1,316 @@
+/* ===== Design tokens ===== */
+:root {
+  --color-white: #ffffff;
+  --color-beige: #f5efe0;
+  --color-beige-dark: #e8dcc0;
+  --color-navy: #1b2a49;
+  --color-gold: #b8901f;
+  --color-gold-light: #e0c068;
+  --color-text: #22262e;
+
+  --font-heading: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Source Sans 3", Arial, sans-serif;
+
+  --nav-height: 64px;
+}
+
+/* ===== Base ===== */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-white);
+  line-height: 1.7;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  color: var(--color-navy);
+}
+
+/* ===== Language switching ===== */
+body[data-lang="pt"] [lang="en"],
+body[data-lang="en"] [lang="pt-BR"] {
+  display: none;
+}
+
+/* ===== Navbar ===== */
+.site-nav {
+  background: var(--color-navy);
+  min-height: var(--nav-height);
+}
+
+.site-nav .navbar-brand {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--color-gold-light);
+  font-size: 1.4rem;
+}
+
+.site-nav .nav-link {
+  color: var(--color-beige);
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus {
+  color: var(--color-gold-light);
+}
+
+.lang-btn {
+  color: var(--color-beige);
+  border: 1px solid var(--color-gold-light);
+  border-radius: 0;
+}
+
+.lang-btn.active {
+  background: var(--color-gold-light);
+  color: var(--color-navy);
+  font-weight: 600;
+}
+
+.lang-btn:focus-visible {
+  outline: 3px solid var(--color-gold-light);
+  outline-offset: 2px;
+}
+
+/* ===== Hero ===== */
+.hero {
+  min-height: 100vh;
+  padding-top: var(--nav-height);
+  color: var(--color-white);
+  background:
+    linear-gradient(rgba(27, 42, 73, 0.72), rgba(27, 42, 73, 0.72)),
+    url("https://placehold.co/1600x900/1b2a49/1b2a49") center / cover no-repeat;
+}
+
+.hero-title {
+  color: var(--color-white);
+  font-size: clamp(1.8rem, 5vw, 3.4rem);
+  font-weight: 700;
+}
+
+.hero-subtitle {
+  color: var(--color-gold-light);
+  font-size: 1.15rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* ===== Sections ===== */
+.section {
+  padding: 4rem 0;
+}
+
+.section-alt {
+  background: var(--color-beige);
+}
+
+.section-navy {
+  background: var(--color-navy);
+  color: var(--color-beige);
+}
+
+.section-navy .section-title {
+  color: var(--color-white);
+}
+
+.section-title {
+  text-align: center;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  margin-bottom: 2rem;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 3px;
+  background: var(--color-gold);
+  margin: .6rem auto 0;
+}
+
+.section-navy .section-title::after {
+  background: var(--color-gold-light);
+}
+
+.note {
+  font-size: .95rem;
+  padding: .75rem 1rem;
+  border-left: 4px solid var(--color-gold);
+  background: var(--color-beige);
+}
+
+/* ===== Timeline ===== */
+.timeline {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0 0 0 1.5rem;
+  max-width: 640px;
+  border-left: 3px solid var(--color-gold);
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 1.5rem 1.25rem;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -2.15rem;
+  top: .4rem;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-navy);
+  border: 3px solid var(--color-gold);
+}
+
+.timeline-year {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--color-navy);
+}
+
+/* ===== Festival ===== */
+.festival-dates {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  color: var(--color-gold-light);
+}
+
+.festival-text {
+  max-width: 640px;
+}
+
+/* ===== Gallery ===== */
+.gallery-carousel {
+  max-width: 900px;
+}
+
+.gallery-carousel img {
+  object-fit: cover;
+  aspect-ratio: 16 / 9;
+}
+
+/* ===== MAPA – CORREÇÃO FINAL ===== */
+.map-wrapper {
+  max-width: 900px;
+  width: 90%;
+  margin: 1.5rem auto 0;
+}
+
+.map-container {
+  border-radius: 10px;
+  overflow: hidden;               /* impede o card do Google de sair */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  background: #e8e4d9;            /* cor de fundo enquanto carrega */
+}
+
+.map-container iframe {
+  border: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ===== Footer ===== */
+.site-footer {
+  background: var(--color-navy);
+  color: var(--color-beige);
+  padding: 2rem 0;
+}
+
+/* ===== Floating SkyTech button ===== */
+.skytech-fab {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 1050;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .5rem 1rem .5rem .6rem;
+  background: #0a0a0a;
+  color: #f0f0f4;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .35);
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: .9rem;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.skytech-fab:hover,
+.skytech-fab:focus-visible {
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .45);
+}
+
+.skytech-fab:focus-visible {
+  outline: 3px solid var(--color-gold-light);
+  outline-offset: 3px;
+}
+
+.skytech-fab-logo {
+  height: 32px;
+  width: auto;
+  max-width: 90px;
+  object-fit: contain;
+}
+
+/* ===== Breakpoints ===== */
+@media (min-width: 768px) {
+  .section {
+    padding: 5rem 0;
+  }
+}
+
+@media (min-width: 992px) {
+  .timeline {
+    display: flex;
+    max-width: 1000px;
+    border-left: 0;
+    border-top: 3px solid var(--color-gold);
+    padding: 1.5rem 0 0;
+  }
+
+  .timeline-item {
+    flex: 1;
+    padding: 1rem 1rem 0;
+    text-align: center;
+  }
+
+  .timeline-item::before {
+    left: 50%;
+    top: -2.25rem;
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .skytech-fab-text {
+    display: none !important;
+  }
+
+  .skytech-fab {
+    padding: .5rem .7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .skytech-fab {
+    transition: none;
+  }
+}

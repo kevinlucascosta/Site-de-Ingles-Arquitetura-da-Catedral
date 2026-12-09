@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catedral de Conceição do Araguaia</title>
+
+  <!-- Bootstrap 5.3 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Customização CSS (opcional, se o caminho estiver certo) -->
+  <link rel="stylesheet" href="../../css/global.css">
+
+  <!-- Estilos essenciais embutidos: funcionam mesmo sem o global.css -->
+  <style>
+    :root { --cor-primaria: #1B3B6F; }
+
+    /* Português por padrão; inglês só quando ativado */
+    body:not([data-lang="en"]) [lang="en"],
+    body[data-lang="en"] [lang="pt-BR"] {
+      display: none;
+    }
+
+    .lang-btn.active {
+      background: #C59B27;
+      border-color: #C59B27;
+      color: #1A191B;
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MENU DE NAVEGAÇÃO BILÍNGUE -->
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: var(--cor-primaria);">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <span lang="pt-BR">Conceição do Araguaia Catedral</span>
+        <span lang="en">Conceição do Araguaia Cathedral</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="../bispos.html">
+              <span lang="pt-BR">Bispos</span><span lang="en">Bishops</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="../caminhodeemaus.html">
+              <span lang="pt-BR">Caminho de Emaus</span><span lang="en">Road to Emmaus</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="../casaparoquial.html">
+              <span lang="pt-BR">Casa Paroquial</span><span lang="en">Parish House</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="../gruta.html">
+              <span lang="pt-BR">Gruta</span><span lang="en">Grotto</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="arquitetura.html">
+              <span lang="pt-BR">Arquitetura da Catedral</span><span lang="en">Cathedral Architecture</span></a></li>
+        </ul>
+
+        <!-- LANGUAGE SWITCHER -->
+        <div class="d-flex align-items-center ms-auto" role="group" aria-label="Idioma / Language">
+          <button type="button" class="btn btn-sm btn-outline-light me-1 lang-btn active" data-lang-btn="pt"
+            aria-pressed="true">PT</button>
+          <button type="button" class="btn btn-sm btn-outline-light lang-btn" data-lang-btn="en"
+            aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT CORPO DO SITE -->
+  <main class="container my-5">
+    <h1 class="mb-4">
+      <span lang="pt-BR">Título da página em português</span>
+      <span lang="en">Page title in English</span>
+    </h1>
+    <p>
+      <span lang="pt-BR">Conteúdo histórico e bilíngue produzido pelo grupo</span>
+      <span lang="en">Historical bilingual content produced by the group</span>
+    </p>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="text-center py-4" style="background-color: var(--cor-primaria); color: white;">
+    <p class="mb-0">
+      <span lang="pt-BR">Projeto Interdisciplinar do Ensino Médio – Desenvolvimento Web e Língua Inglesa</span>
+      <span lang="en">High School Interdisciplinary Project – Web Development and English Language</span>
+    </p>
+  </footer>
+
+  <!-- Bootstrap JS Bundle with Popper -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Troca de idioma embutida: não depende de nenhum arquivo externo -->
+  <script>
+    (function () {
+      "use strict";
+
+      var buttons = document.querySelectorAll("[data-lang-btn]");
+
+      function setLanguage(lang) {
+        document.body.setAttribute("data-lang", lang);
+        document.documentElement.lang = lang === "en" ? "en" : "pt-BR";
+
+        buttons.forEach(function (btn) {
+          var active = btn.getAttribute("data-lang-btn") === lang;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+
+        try { localStorage.setItem("idioma", lang); } catch (e) {}
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setLanguage(btn.getAttribute("data-lang-btn"));
+        });
+      });
+
+      var saved = "pt";
+      try { saved = localStorage.getItem("idioma") || "pt"; } catch (e) {}
+      setLanguage(saved === "en" ? "en" : "pt");
+    })();
+  </script>
+</body>
+
+</html> 
